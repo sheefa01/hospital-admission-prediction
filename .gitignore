@@ -15,10 +15,10 @@ data/*.csv
 data/*.xlsx
 data/*.parquet
 
-# Models (DO NOT COMMIT, large binary files)
-models/*.pkl
-models/*.joblib
-*.pkl
+# Models (We NEED to commit these for Render to work)
+# models/*.pkl
+# models/*.joblib
+# *.pkl
 
 # IDE / OS generated files
 .DS_Store
