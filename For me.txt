@@ -1,0 +1,10 @@
+on vs code run - api.py
+then on terminal - 
+D:
+cd "D:\CDAC Project\Hospital mini project"
+
+IF USING VS CODE TERMINAL : 
+python src\train_model.py
+python -m uvicorn api:app --reload
+
+deployed link - https://hospital-admission-prediction.onrender.com/

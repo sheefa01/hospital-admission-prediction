@@ -1,21 +1,33 @@
-# Hospital ER Demand Forecasting (Time Series)
+# Hospital Admission Prediction AI
 
-This project uses Time Series analysis to predict daily Emergency Room (ER) patient volume. Predicting patient demand helps hospital administrators optimize nurse and doctor staffing schedules to prevent understaffing or overstaffing.
+An end-to-end Machine Learning pipeline that predicts emergency room patient admissions using a Random Forest Classifier and a FastAPI backend.
+
+## Project Architecture
+- **Data Engineering:** Ingests triage data, handles missing values, and engineers synthetic clinical features (Disease) using Pandas.
+- **Machine Learning:** A regularized Random Forest Classification model trained using Scikit-Learn to prevent overfitting (achieving balanced Train/Test accuracy).
+- **Backend & Deployment:** A fully asynchronous REST API built with FastAPI, serving a custom dark-themed HTML/CSS web interface.
 
 ## Project Structure
-- `data/`: Contains the historical patient volume datasets.
-- `notebooks/`: Jupyter notebooks containing Exploratory Data Analysis (EDA) and initial model training.
-- `src/`: Python source code for training and running the models.
-- `app.py`: A Streamlit dashboard to interactively visualize the forecasts.
+- `data/` : Contains the raw patient datasets.
+- `models/` : Stores the trained `.pkl` binary model and label encoders.
+- `src/train_model.py` : The ETL and ML training script. Run this to generate the model.
+- `api.py` : The FastAPI application that hosts the web server and the UI.
+- `requirements.txt` : The dependencies required to run the project.
 
-## Getting Started
+## Getting Started Locally
 
 1. **Install dependencies:**
    ```bash
    pip install -r requirements.txt
    ```
 
-2. **Run the Dashboard:**
+2. **Train the ML Model:**
    ```bash
-   streamlit run app.py
+   python src/train_model.py
    ```
+
+3. **Launch the Web Server:**
+   ```bash
+   python -m uvicorn api:app --reload
+   ```
+   Then open your browser and go to `http://localhost:8000`.
