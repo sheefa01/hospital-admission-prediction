@@ -3,21 +3,25 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# Virtual Environments
+# Virtual Environments (DO NOT COMMIT, very heavy)
 venv/
 .env/
 env/
 .venv/
+.venv1/
 
-# Data
+# Data (DO NOT COMMIT, very heavy and privacy concerns)
 data/*.csv
 data/*.xlsx
-!data/.gitkeep
+data/*.parquet
 
-# Models
+# Models (DO NOT COMMIT, large binary files)
+models/*.pkl
+models/*.joblib
 *.pkl
-*.joblib
 
-# OS generated files
+# IDE / OS generated files
 .DS_Store
 Thumbs.db
+.idea/
+.vscode/
